@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ campaign.title | escape }} · Meet Near Me</title>
+<meta name="description" content="Help neighbors spend more time together and keep more money in town. Every $10 pledged from your ZIP code funds one more local event per month listing.">
+<link rel="icon" href="{% asset "logo.svg" %}">
+<style>{% include "shared.css" %}
+{% include "landing.css" %}</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap topbar">
+    {% include "brand.njk" %}
+    <nav aria-label="Main" id="menu">
+      <a href="#mission">Our mission</a>
+      <a href="#partners">Local partners</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="pill" href="kickstarter.html">Back the campaign {% include "icons/ne.svg" %}</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation"><svg viewBox="0 0 28 28" width="26" stroke="currentColor" stroke-width="2.4"><path d="M1 6H27 M1 14H27 M1 22H27"/></svg></button>
+  </div>
+</header>
+<main id="main">
+  <section class="wrap hero" aria-labelledby="title">
+    <div class="intro">
+      <div class="label">
+        <svg viewBox="0 0 40 36" aria-hidden="true" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <g transform="rotate(-16 18 19)"><path d="M6 22 8 32h6l-2-10" fill="#fff"/><path d="M2 11h10L27 5v24l-15-6H2Z" fill="#ff95cf"/><path d="M12 11v12M2 11v12h10V11Z" fill="#161612"/><path d="M32 17h5m-5-6 4-2m-4 14 4 2"/></g>
+        </svg>
+        A community-powered campaign
+      </div>
+      <h1 id="title"><span>Save <mark>IRL<svg viewBox="0 0 200 125" preserveAspectRatio="none" aria-hidden="true"><path d="M1 17 195 0l-1 5 5 1-6 5 6 3-4 8 4 1-4 6 2 5-3 3 4 2-5 13 5 1-2 7 4 4-4 4 1 9-5 5 4 2-4 7 5 1-4 7 2 4-4 6L5 125l6-5-9-1 3-5-4-2 7-8-5-1 4-12-3-6 3-7-6-1 4-5-1-7 4-3-5-10 5-6-3-5 3-6-5-1 3-8-4-1 4-4Z" fill="currentColor"/></svg></mark> from</span> <span>Big Tech &amp;</span> <span>Private Equity</span></h1>
+      <p>Meet Near Me helps neighbors spend more time together and keeps more money in town. Every <strong>$10 you pledge</strong> puts one more event on the map in your ZIP code.</p>
+      <div class="cta">
+        <a class="pill green" href="kickstarter.html">Back on Kickstarter {% include "icons/ne.svg" %}</a>
+        <button type="button" class="playbtn" data-film><span class="play">{% include "icons/play.svg" %}</span>Watch the film</button>
+      </div>
+    </div>
+    {% include "poster.njk" %}
+  </section>
+  <section class="wrap mastheads" aria-label="Partner calendars">
+    <div class="label">Powering local <br>events for
+      <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 12q24 25 58 5M42 9l18 8-12 17" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <a href="#partners" data-partner="catskill" class="cat" aria-label="Catskill Crew">{% include "icons/cat-logo.svg" %}</a>
+    <a href="#partners" data-partner="waco" class="buzz"><img alt="The Waco Buzz" src="{% asset "buzz.png" %}"></a>
+    <a href="#partners" data-partner="wyoming" class="wyo"><img alt="WyoFile" src="{% asset "wyo.png" %}"></a>
+    <a href="#partners" data-partner="montclair" class="pod-link">{% include "pod.njk" %}</a>
+  </section>
+  <section class="wrap split section" id="mission">
+    <div>
+      <div class="label">{% include "icons/burst.svg" %} Our mission</div>
+      <h2>By the third Thursday, they know your <span>name.<svg aria-hidden="true" viewBox="0 0 220 22" preserveAspectRatio="none"><path d="M4 16Q82 -2 216 7Q134 8 51 19" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg></span></h2>
+    </div>
+    <div>
+      <p>Your first night at the open mic, you hover by the door until someone waves you over to their table. A few weeks later, you spot someone standing where you stood. You pull up a chair for them.</p>
+      <p>That give and take is how strangers become neighbors. Big Tech can make money all evening while you sit alone watching other people go out. When a platform sells your attention to advertisers, <strong>you’re the product.</strong></p>
+      <p><strong>We want Meet Near Me to be the shortest part of your night.</strong> Find the open mic on your local calendar, close the tab and go.</p>
+    </div>
+  </section>
+  <section class="dark" id="local-money">
+    <div class="wrap split section">
+      <div>
+        <div class="label">{% include "icons/burst.svg" %} Keeping money local</div>
+        <h2>Who gets paid when you go out?</h2>
+        <p>A private equity firm can buy a ticketing platform, raise its fees and take more money out of a town without ever putting on a show there.</p>
+        <p>Meetup and Eventbrite now have the <a href="https://firstventure.bendingspoons.com/" target="_blank" rel="noopener">same owner, Bending Spoons</a>. We’re building an alternative with the local publishers who help fill the room.</p>
+        <p>Buy a ticket through Meet Near Me’s embedded checkout on The Waco Buzz’s website and we’ll pay the Buzz a commission. <strong>The Buzz will keep more of the platform fee than we do.</strong> That money can pay a local editor to cover the next show.</p>
+        <a href="#partners" class="txtlink">Meet our local partners {% include "icons/asvg.svg" %}</a>
+      </div>
+      <div class="ticket-scene">
+        <div class="ticket">
+          <div class="ticket-top"><img alt="The Waco Buzz" src="{% asset "buzz.png" %}"> {% include "icons/plus.svg" %} {% include "icons/logo.svg" %}</div>
+          <div class="ticket-main">
+            <span class="label">Waco, TX &nbsp; / &nbsp; Embedded checkout</span>
+            <h3>One local ticket.</h3>
+            <div class="stub-row"><span>Ticket price</span> <span>Event host</span></div>
+            <div class="stub-row"><span>Platform fee</span><span>Shared</span></div>
+            <div class="stub-row"><span>The Waco Buzz</span><b>Larger share</b></div>
+            <div class="stub-row"><span>Meet Near Me</span><span>Smaller share</span></div>
+          </div>
+          <div class="ticket-end"><span class="label">Admit one</span><div class="barcode"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="partners">
+    <div class="label">{% include "icons/burst.svg" %} Local partners</div>
+    <h2>Already on the calendar.</h2>
+    <p class="cases-lead">A library chess night can mean as much to a town as a sold-out show. Meet Near Me brings both onto one calendar. Local editors choose what to feature on their sites and in their newsletters.</p>
+    <div class="cases">
+      <div class="print">
+        <figure id="photo-waco"><img loading="lazy" src="{% asset "waco.webp" %}" alt="The marquee of the Waco Hippodrome"><figcaption>{% include "icons/pin.svg" %} Waco, Texas</figcaption></figure>
+        <figure id="photo-catskill" hidden><img loading="lazy" src="{% asset "catskill.webp" %}" alt="Two musicians playing at a Catskill Crew block party" style="object-position:50% 32%"><figcaption>{% include "icons/pin.svg" %} Woodstock, New York</figcaption></figure>
+        <figure id="photo-wyoming" hidden><img loading="lazy" src="{% asset "wyoming.webp" %}" alt="The staff of WyoFile"><figcaption>{% include "icons/pin.svg" %} Wyoming</figcaption></figure>
+        <figure id="photo-montclair" hidden><img loading="lazy" src="{% asset "montclair.webp" %}" alt="A coffee mug that reads Someone in Montclair loves me"><figcaption>{% include "icons/pin.svg" %} Montclair, New Jersey</figcaption></figure>
+      </div>
+      <div class="stories">
+        <details name="cases" id="waco" open>
+          <summary>The Waco Buzz {% include "icons/plus.svg" %}</summary>
+          <p><b>17,000+ newsletter subscribers</b> turn to the Buzz for local news and plans. Its calendar brings First Fridays, family story times and craft markets together. Hosts can add free RSVPs or sell tickets, giving the Buzz a way to earn from the events it covers.</p>
+          <a class="txtlink" href="https://www.thewacobuzz.com/events/" target="_blank" rel="noopener">Visit the Waco calendar {% include "icons/ne.svg" %}</a>
+        </details>
+        <details name="cases" id="catskill">
+          <summary>Catskill Crew {% include "icons/plus.svg" %}</summary>
+          <p><b>One calendar spans more than 30 locations.</b> Readers can narrow it to a single town, from a piano session in Woodstock to a game night in Wurtsboro. A local organizer can submit an event or promote it, right from the same page.</p>
+          <a class="txtlink" href="https://catskillcrew.com/calendar" target="_blank" rel="noopener">Explore the Catskills calendar {% include "icons/ne.svg" %}</a>
+        </details>
+        <details name="cases" id="wyoming">
+          <summary>WyoFile {% include "icons/plus.svg" %}</summary>
+          <p><b>How do you cover a whole state?</b> Wyoming’s independent, reader-funded newsroom uses a geographic boundary for its calendar. Someone reading its reporting on public lands or education can find gatherings across Wyoming without leaving WyoFile.</p>
+          <a class="txtlink" href="https://wyofile.com/wyoming-events/" target="_blank" rel="noopener">Visit Wyoming events {% include "icons/ne.svg" %}</a>
+        </details>
+        <details name="cases" id="montclair">
+          <summary>The Montclair Pod {% include "icons/plus.svg" %}</summary>
+          <p><b>Five miles makes a very different calendar.</b> The Montclair Pod puts a tight radius around town. Between episodes, listeners can visit the same site for nearby plans, local guides and a newsletter that covers their neighborhood.</p>
+          <a class="txtlink" href="https://montclairpod.com/events/" target="_blank" rel="noopener">See what’s on in Montclair {% include "icons/ne.svg" %}</a>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="how">
+    <div class="wrap section split">
+      <div>
+        <div class="label">{% include "icons/burst.svg" %} How it works</div>
+        <h2>Put your ZIP on the map.</h2>
+        <p>For every $10 raised from your ZIP code, we’ll find, verify and publish one more local event per month. The guide is free for everyone in town. Your pledge could help a neighbor find the group they’ll see every Thursday.</p>
+        <form id="calculator">
+          <label for="zip">Your ZIP code</label>
+          <label for="amount">Your pledge</label>
+          <input id="zip" class="field" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="76701" aria-describedby="error">
+          <select id="amount" class="field">
+            {% for tier in campaign.tiers %}<option value="{{ tier.amount }}"{% if tier.amount == 100 %} selected{% endif %}>{{ tier.amount | usd }}</option>{% endfor %}
+          </select>
+          <p id="error" class="error" role="alert"></p>
+          <output for="zip amount" aria-live="polite"></output>
+          <button class="pill" type="submit">Explore the campaign {% include "icons/asvg.svg" %}</button>
+        </form>
+      </div>
+      <div class="local-map">{% include "map.njk" %}<div class="key"><span>Featured communities</span><span>Your ZIP</span></div></div>
+    </div>
+  </section>
+  <section id="faq" class="wrap section">
+    <div><div class="label">{% include "icons/burst.svg" %} FAQ</div><h2>Good questions.</h2></div>
+    <div>
+      <details>
+        <summary>Does $10 pay for an event or a ticket? {% include "icons/plus.svg" %}</summary>
+        <p>It funds the work of finding an existing event, checking its details and publishing a new listing. A library workshop and a ticketed concert each count once. Admission is separate.</p>
+      </details>
+      <details>
+        <summary>What do I get for backing at $100? {% include "icons/plus.svg" %}</summary>
+        <p>Ten local listings for everyone, plus a one-year subscription to tailored event recommendations for you. Pick your interests, home ZIP and how far you’ll travel. Your personalized picks arrive by email.</p>
+      </details>
+      <details>
+        <summary>What if nobody else backs my ZIP? {% include "icons/plus.svg" %}</summary>
+        <p>If the overall campaign funds, every full $10 counts, even in a ZIP with just one backer. If we run short of events within that ZIP, we’ll ask before expanding to nearby towns.</p>
+      </details>
+      <details>
+        <summary>How can my publication get a calendar? {% include "icons/plus.svg" %}</summary>
+        <p><a href="https://meetnear.me/pricing">See Meet Near Me’s plans</a>. Basic is free for hosting and registrations. Growth ($85/month) adds embeds, newsletter exports and daily imports. Enterprise ($385/month) includes regional research. The ticket commission described above is specific to The Waco Buzz’s arrangement.</p>
+      </details>
+      <details>
+        <summary>Can I find events now? {% include "icons/plus.svg" %}</summary>
+        <p>Yes. <a href="https://meetnear.me/?radius=25000">Explore Meet Near Me</a> and filter by location, distance, date or interest. You can also head straight to any of the <a href="#partners">four partner calendars</a>.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-pitch"><h2>Find your people.</h2><a class="pill" href="kickstarter.html">Back on Kickstarter {% include "icons/ne.svg" %}</a></div>
+    <div class="end">{% include "brand.njk" %}<a href="https://meetnear.me/about">About us</a><a href="https://meetnear.me/pricing">For publishers</a><a href="https://meetnear.me/?radius=25000">Find events {% include "icons/ne.svg" %}</a></div>
+  </div>
+</footer>
+{% include "video.njk" %}
+<script>
+{% include "map.js" %}
+const toggle=$('.menu-toggle');
+function menu(open){toggle.setAttribute('aria-expanded',String(open));$('#menu').classList.toggle('opened',open)}
+toggle.onclick=()=>menu(toggle.getAttribute('aria-expanded')!=='true');
+$('#menu').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+function picture(id){$$('.print figure').forEach(fig=>fig.hidden=fig.id!=='photo-'+id)}
+$$('.stories details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)picture(d.id)}));
+$$('[data-partner]').forEach(a=>a.onclick=()=>{$('#'+a.dataset.partner).open=true;picture(a.dataset.partner)});
+const input=$('#zip'), amount=$('#amount');
+function calc(force=false){
+  const z=input.value.trim(), n=Number(amount.value), message=zipError(z);
+  $('#error').textContent=(force||z.length===5)?message:'';
+  $('.marker').style.display=message?'none':'';
+  $('output').textContent='';
+  if(message) return false;
+  plot(z,{'76701':100,'12498':100,'82520':100,'07042':100});
+  const extra=n===250?' + a year of personalized picks for two':n>=100?' + a year of personalized picks':'';
+  $('output').textContent=`${n/10} new ${n===10?'listing':'listings'} for ${areaName(z)}${extra}.`;
+  return true;
+}
+calc();
+$('#calculator').oninput=()=>calc();
+$('#calculator').onsubmit=e=>{
+  e.preventDefault();
+  if(!calc(true)){input.focus();return}
+  location.href=`kickstarter.html?zip=${input.value.trim()}&amount=${amount.value}#coverage`;
+};
+</script>
+<!--
+{% include "sources.njk" %}
+-->
+</body>
+</html>

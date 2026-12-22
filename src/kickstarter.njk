@@ -1,0 +1,255 @@
+---
+permalink: kickstarter.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ campaign.title | escape }} by Meet Near Me — Kickstarter preview</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="{% asset 'logo.svg' %}">
+<style>{% include "shared.css" %}
+{% include "project.css" %}</style>
+</head>
+<body id="top">
+<a class="skip" href="#story">Skip to story</a>
+<header class="project-head">
+  <a class="home" href="index.html" aria-label="Back to Meet Near Me">{% include "icons/asvg.svg" %}<span>Meet Near Me</span></a>
+  <a href="#top" class="ks-logo" aria-label="Kickstarter campaign preview">{% include "icons/ks-logo.svg" %}</a>
+  <div class="tools">
+    <button type="button" id="save" aria-label="Save this project" aria-pressed="false">{% include "icons/save.svg" %}<span>Save</span></button>
+    <button type="button" aria-label="Share this project" data-share>{% include "icons/share.svg" %}<span>Share</span></button>
+  </div>
+</header>
+<main>
+  <section class="wrap summary" aria-labelledby="title">
+    <h1 id="title">{{ campaign.title | escape }}</h1>
+    <p class="subtitle">Back a free guide that brings neighbors together and keeps more money local. Every $10 raised from your ZIP code adds one event near you.</p>
+    <div class="offer">
+      <div>
+        <button type="button" class="cover" data-film>
+          <span class="sr-only">Play the film:</span>
+          <span class="cover-brand">{% include "icons/logo.svg" %} Meet Near Me</span>
+          <span class="cover-title">Save<br><b>IRL</b><svg viewBox="0 0 280 50" fill="none"><path d="M4 34Q111-4 265 11Q161 14 78 40" stroke="#ff95cf" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+          {% include "poster.njk" %}
+          <span class="big-play">{% include "icons/play.svg" %}</span>
+          <span class="time">1:05</span>
+        </button>
+        <div class="credits"><a class="by" href="#creator">{% include "icons/logo.svg" %} By Meet Near Me</a><span>{% include "icons/book.svg" %} Publishing</span><span>{% include "icons/pin.svg" %} United States</span></div>
+      </div>
+      <div class="fund">
+        <div class="fund-meter"></div>
+        <div class="metrics" aria-live="polite">
+          <div class="total"><strong id="raised">{{ campaign.examples | pledgeTotal | usd }}</strong>pledged of {{ campaign.goal | usd }} goal</div>
+          <div><strong id="backers">{{ campaign.backers }}</strong>backers</div>
+          <div><strong>{{ campaign.days }}</strong>days to go</div>
+        </div>
+        <button class="ks-btn" type="button" data-back>Back this project</button>
+        <p class="all"><b>All or nothing.</b> This project only moves forward if it reaches its funding goal.</p>
+        <div class="notice"><i></i> Campaign preview <span>·</span> Sample pledges only</div>
+      </div>
+    </div>
+  </section>
+  <div class="rail">
+    <div class="wrap">
+      <nav aria-label="Campaign sections">
+        <a href="#story" class="active" aria-current="location">Campaign</a>
+        <a href="#coverage">Coverage map</a>
+        <a href="#goals">Stretch goals</a>
+        <a href="#rewards">Rewards</a>
+        <a href="#faq">FAQ <sup>5</sup></a>
+        <a href="#updates">Updates <sup>2</sup></a>
+      </nav>
+      <button class="ks-btn" type="button" data-back><span class="wide">Back this project</span><span class="short">Pledge</span></button>
+    </div>
+  </div>
+  <div class="wrap editorial">
+    <article id="story">
+      <h2>Story</h2>
+      <h3>Two neighbors. One empty chessboard.</h3>
+      <p>Imagine two people on the same block, each spending Thursday night alone, each wishing they knew someone to play chess with. Three blocks away, a volunteer at the library is setting out boards and wondering why nobody new ever comes.</p>
+      <p>Big Tech can make money showing both neighbors ads all evening. Their attention is the product.</p>
+      <p>Now imagine they both spot chess night in their local newsletter. They put down their phones, walk over to the library and sit across the board from each other.</p>
+      <p class="mission-line">That’s the moment we’re building for.</p>
+      <p>The first week, they play a game. The next week, one offers the other a ride. By spring, they’re the ones setting up the boards. That give and take is how we learn to count on each other.</p>
+      <p>We’re asking you to fund <b>a free, yearlong series of local event guides</b> on Meet Near Me. We’ll find gatherings like that chess night, check the details and put them where neighbors can find them. Your ZIP code tells us where to start.</p>
+      <p>We also want the money you spend going out to support the people who make those nights happen. <a href="#why">See how we’ll share ticket fees in Waco.</a></p>
+      <section id="coverage">
+        <div class="chapter">{% include "icons/pin.svg" %} Coverage map</div>
+        <h3>Your ZIP gets a vote.</h3>
+        <p><b>One event for every $10 raised from a ZIP code.</b> Your pledge adds to your neighbors’ total. We’ll update the map twice a week during the campaign and confirm your ZIP in the backer survey.</p>
+        <div class="atlas">
+          <div class="atlas-stats">
+            <div><strong id="listings"></strong> listings funded</div>
+            <div><strong id="zipCount"></strong> ZIP codes</div>
+            <small>Sample map</small>
+          </div>
+          {% include "map.njk" %}
+          <form id="lookup" class="lookup" novalidate>
+            <input class="field" id="findZip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Enter your ZIP code" aria-label="Look up ZIP code" aria-describedby="zipWarning">
+            <button class="ks-btn" type="submit">Check ZIP</button>
+          </form>
+          <p id="zipWarning" role="alert" class="error"></p>
+          <div class="example-zips">
+            <button type="button" data-zip="76701">Waco</button>
+            <button type="button" data-zip="12498">Woodstock</button>
+            <button type="button" data-zip="82520">Lander</button>
+            <button type="button" data-zip="07042">Montclair</button>
+          </div>
+          <div class="result">
+            <div aria-live="polite">
+              <h4 id="area"></h4>
+              <p id="localCount"></p>
+              <div id="unlocked" hidden></div>
+              <div class="track"><i></i></div>
+              <p id="next"></p>
+            </div>
+            <div class="actions">
+              <button class="ks-btn" type="button" id="backZip" data-back>Back this ZIP</button>
+              <button type="button" data-share>{% include "icons/share.svg" %} Rally neighbors</button>
+            </div>
+            <div class="mock-status" hidden><span></span><button type="button" id="reset">Reset preview</button></div>
+          </div>
+        </div>
+        <p class="fine">US Census ZIP areas are approximate. The dots show sample pledges, not the full reach of Meet Near Me. Select a ZIP to explore its goals.</p>
+      </section>
+      <section id="goals">
+        <div class="chapter">{% include "icons/burst.svg" %} Stretch goals</div>
+        <h3>What can your block unlock?</h3>
+        <p>Every $10 keeps adding listings. At each milestone the guide gets a new feature for everyone in that ZIP, including neighbors who couldn’t pledge.</p>
+        <div class="goal-heading"><span id="goalArea"></span> <a href="#coverage">Change ZIP</a></div>
+        <ol id="localGoals" class="ladder"></ol>
+        <h3>Across the whole map</h3>
+        <p>We’ll stamp each goal as we reach it and reveal another. These additions go to every participating ZIP.</p>
+        <p id="nationalNext"></p>
+        <ol id="nationalGoals" class="ladder"></ol>
+        <div class="social">
+          <b>Community goal · <span id="socialCount"></span> ZIPs</b>
+          <p>At 75 ZIPs we’ll publish a free kit for starting a community calendar, with outreach templates for venues and organizers.</p>
+          <button type="button" data-share>Invite another neighborhood {% include "icons/share.svg" %}</button>
+        </div>
+      </section>
+      <section id="why">
+        <div class="chapter">{% include "icons/burst.svg" %} Keeping money local</div>
+        <h3>What does a platform owe a town?</h3>
+        <p>Think about the years a volunteer puts into building a group. They learn everyone’s name, talk a café into staying open late and make sure newcomers feel welcome.</p>
+        <p>Here’s what worries us about private equity. A firm can buy the platform that group depends on and raise the price of reaching the very people the volunteer brought together. Moving means risking years of connections.</p>
+        <p><b>We believe a platform that feeds on a community’s work and gives nothing back is a parasite.</b> Meetup and Eventbrite now <a href="https://firstventure.bendingspoons.com/">share an owner, Bending Spoons</a>. We want local organizers and publishers to have an independent alternative.</p>
+        <p>When a reader buys a ticket through Meet Near Me’s embedded checkout on <a href="https://www.thewacobuzz.com/events/">The Waco Buzz</a>, we’ll pay the Buzz a commission. <b>The Buzz will receive a larger share of the platform fee than Meet Near Me keeps.</b></p>
+        <p>That gives a local publisher a way to pay for the time it takes to cover the next event, even when the next event is free.</p>
+        <p>We already power local calendars for <a href="https://catskillcrew.com/calendar">Catskill Crew</a>, <a href="https://wyofile.com/wyoming-events/">WyoFile</a> and <a href="https://montclairpod.com/events/">The Montclair Pod</a>. <a href="index.html#partners">See how all four partners use Meet Near Me.</a></p>
+      </section>
+      <section id="delivery">
+        <h3>How we’ll deliver</h3>
+        <p>In month one we’ll confirm ZIPs, collect tips and contact venues. Within 90 days of funding, we’ll publish the first listings and begin sending personalized picks. Listings will roll out over 12 months. We’ll report progress by ZIP each month.</p>
+        <p>Pledges cover event research, verification, editing, publishing tools and email delivery, as well as campaign and processing fees.</p>
+        <h4>Risks and challenges</h4>
+        <p>Schedules change and some ZIP codes have few public events. We’ll check dates with organizers, replace canceled listings and ask before widening the search to nearby towns. If research takes longer than expected, we’ll publish the backlog and revised dates in a backer update.</p>
+      </section>
+    </article>
+    <aside>
+      <div id="creator">
+        <a href="index.html">{% include "icons/logo.svg" %}<h3>Meet Near Me</h3></a>
+        <p>We help neighbors find each other and keep more money in town by giving independent publishers the tools to run their own calendars and sell tickets.</p>
+        <a class="creator-link" href="https://meetnear.me/about">Meet the creator {% include "icons/ne.svg" %}</a>
+      </div>
+      <section id="rewards">
+        <h2>Choose a reward</h2>
+        {% for tier in campaign.tiers %}
+        <div class="reward{% if tier.amount == 100 %} special{% endif %}">
+          {% if tier.amount == 100 %}<span class="pick">Featured reward</span>{% endif %}
+          <h3>Pledge ${{ tier.amount }} or more</h3>
+          <h4>{{ tier.title }}</h4>
+          <p>{{ tier.copy }}</p>
+          <small>Digital delivery · Starts within 90 days of funding</small>
+          <button type="button" class="ks-btn outline" data-tier="{{ tier.amount }}">Select ${{ tier.amount }} reward</button>
+        </div>
+        {% endfor %}
+      </section>
+      <div class="side-promo">
+        <img src="{% asset 'joy.webp' %}" loading="lazy" alt="Friends laughing at a local gathering">
+        <h3>Find your people.</h3>
+        <a href="https://meetnear.me/?radius=25000">Explore events now {% include "icons/ne.svg" %}</a>
+      </div>
+    </aside>
+    <div class="extra">
+      <section id="faq">
+        <h2>Frequently asked questions</h2>
+        <details>
+          <summary>Does $10 create a new event? {% include "icons/plus.svg" %}</summary>
+          <p>Each $10 funds a new listing for a real, upcoming event. We check the venue, time, cost and organizer link, and count each event only once. We don’t produce the event or include tickets.</p>
+        </details>
+        <details>
+          <summary>How will you know my ZIP code? {% include "icons/plus.svg" %}</summary>
+          <p>We’ll ask backers to report their ZIP privately during the campaign, then confirm it in the final survey. The campaign map shows aggregate progress. Unassigned pledges count toward national funding while we wait for a ZIP.</p>
+        </details>
+        <details>
+          <summary>What if I’m the first person in my area? {% include "icons/plus.svg" %}</summary>
+          <p>Even one $10 pledge earns your area a listing if the whole project funds. Each complete $10 in the ZIP’s combined total earns another. The local milestones unlock extras.</p>
+        </details>
+        <details>
+          <summary>How do the $100 recommendations work? {% include "icons/plus.svg" %}</summary>
+          <p>Choose your home ZIP, a travel radius and interests like live music, family events or hiking. Your one-year subscription starts with your first personalized email. It ends automatically after 12 months. The public guides stay free.</p>
+        </details>
+        <details>
+          <summary>Is the ticket commission part of my pledge? {% include "icons/plus.svg" %}</summary>
+          <p>No. The Waco Buzz commission comes from the platform fee on eligible embedded ticket sales. Pledges fund the guide and the rewards. Backers receive no financial interest.</p>
+        </details>
+      </section>
+      <section id="updates">
+        <h2>Project updates</h2>
+        <div class="update">
+          <span>Sample update #2 · Day 12</span>
+          <h3>Waco is eight events away.</h3>
+          <p>ZIP 76701 just hit 92 listings. Eight neighbors at $10 each could put the next collection to a vote. Would you pick open mics, family outings or food trucks?</p>
+          <button type="button" data-zip="76701">See Waco on the map {% include "icons/asvg.svg" %}</button>
+        </div>
+        <div class="update">
+          <span>Sample update #1 · Day 7</span>
+          <h3>The first 2,500 listings are funded.</h3>
+          <p>We crossed our $25,000 goal. Now we’re working toward downloadable calendars at $30,000. Tell a friend in a ZIP that hasn’t hit the map yet.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">{% include "brand.njk" %}<a href="#top">Back to top ↑</a></div></footer>
+<dialog id="pledge" aria-labelledby="pledgeTitle">
+  <div class="dialog-head"><h2 id="pledgeTitle">Back this project</h2><button type="button" class="close" aria-label="Close pledge preview">{% include "icons/close.svg" %}</button></div>
+  <form id="pledgeForm" novalidate>
+    <p>Preview a pledge. No payment or personal details are collected.</p>
+    <fieldset>
+      <legend>Choose a reward</legend>
+      {% for tier in campaign.tiers %}
+        <label class="tier">
+          <input type="radio" name="reward" value="{{ tier.amount }}">
+          <span><b>${{ tier.amount }} · {{ tier.title }}</b><span>{{ tier.copy }}</span></span>
+        </label>
+      {% endfor %}
+    </fieldset>
+    <div class="form-pair">
+      <label>ZIP code<input id="pledgeZip" class="field" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label>
+      <label>Pledge ($)<input id="pledgeMoney" class="field" type="number" min="10" step="10" inputmode="numeric"></label>
+    </div>
+    <div id="preview" aria-live="polite"></div>
+    <button type="submit" class="ks-btn">Update the preview map</button>
+  </form>
+</dialog>
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <div class="dialog-head"><h2 id="shareTitle">Rally your neighbors</h2><button type="button" class="close" aria-label="Close sharing options">{% include "icons/close.svg" %}</button></div>
+  <p>Send this invitation to your group chat or local newsletter.</p>
+  <textarea id="invite" rows="6" aria-label="Invitation" readonly></textarea>
+  <button class="ks-btn" id="copy" type="button">Copy invitation</button>
+  <p id="copyStatus" role="status"></p>
+</dialog>
+{% include "video.njk" %}
+<script>
+{% include "map.js" %}
+{% include "project.js" %}
+</script>
+<!--
+{% include "sources.njk" %}
+-->
+</body>
+</html>

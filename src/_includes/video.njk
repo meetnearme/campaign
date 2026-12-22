@@ -1,0 +1,19 @@
+<dialog class="video-box" id="film" aria-labelledby="filmTitle">
+  <div class="video-head"><b id="filmTitle">Meet Near Me · Curated Local Events for Publishers</b><button type="button" class="close" aria-label="Close video">{% include "icons/close.svg" %}</button></div>
+  <div class="video-screen"></div>
+  <div class="video-head"><span>1:05</span><a class="video-link" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=pcN1T3wEG_Q">Open on YouTube {% include "icons/ne.svg" %}</a></div>
+</dialog>
+<script>
+const film=document.querySelector('#film');
+document.querySelectorAll('[data-film]').forEach(button=>button.addEventListener('click',()=>{
+  if(!/^https?:$/.test(location.protocol)){
+    window.open('https://www.youtube.com/watch?v=pcN1T3wEG_Q','_blank','noopener');
+    return;
+  }
+  film.querySelector('.video-screen').innerHTML='<iframe title="Meet Near Me — Curated Local Events for Publishers" src="https://www.youtube-nocookie.com/embed/pcN1T3wEG_Q?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+  film.showModal();
+}));
+film.querySelector('.close').onclick=()=>film.close();
+film.addEventListener('click',e=>{if(e.target===film) film.close()});
+film.addEventListener('close',()=>{film.querySelector('.video-screen').replaceChildren()});
+</script>
