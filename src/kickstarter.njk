@@ -159,11 +159,11 @@ permalink: kickstarter.html
         {% for tier in campaign.tiers %}
         <div class="reward{% if tier.amount == 100 %} special{% endif %}">
           {% if tier.amount == 100 %}<span class="pick">Featured reward</span>{% endif %}
-          <h3>Pledge ${{ tier.amount }} or more</h3>
+          <h3>Pledge {{ tier.amount | usd }} or more</h3>
           <h4>{{ tier.title }}</h4>
           <p>{{ tier.copy }}</p>
           <small>Digital delivery · Starts within 90 days of funding</small>
-          <button type="button" class="ks-btn outline" data-tier="{{ tier.amount }}">Select ${{ tier.amount }} reward</button>
+          <button type="button" class="ks-btn outline" data-tier="{{ tier.amount }}">Select {{ tier.amount | usd }} reward</button>
         </div>
         {% endfor %}
       </section>
@@ -224,7 +224,7 @@ permalink: kickstarter.html
       {% for tier in campaign.tiers %}
         <label class="tier">
           <input type="radio" name="reward" value="{{ tier.amount }}">
-          <span><b>${{ tier.amount }} · {{ tier.title }}</b><span>{{ tier.copy }}</span></span>
+          <span><b>{{ tier.amount | usd }} · {{ tier.title }}</b><span>{{ tier.copy }}</span></span>
         </label>
       {% endfor %}
     </fieldset>

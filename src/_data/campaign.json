@@ -7,7 +7,8 @@
     { "amount": 10, "title": "Put a pin on the map", "copy": "Fund one verified listing in your ZIP and follow the map through our backer updates." },
     { "amount": 50, "title": "The neighborhood scout", "copy": "Fund five listings. Nominate a venue, club or community space for us to research." },
     { "amount": 100, "title": "A year of local picks", "copy": "Fund ten listings and get a one-year subscription to email recommendations tailored to your interests, ZIP and travel radius." },
-    { "amount": 250, "title": "Bring a friend", "copy": "Fund 25 listings and get two one-year subscriptions to personalized local picks. Keep one and give the other to a friend." }
+    { "amount": 250, "title": "Bring a friend", "copy": "Fund 25 listings and get two one-year subscriptions to personalized local picks. Keep one and give the other to a friend." },
+    { "amount": 1000, "title": "Local Partner", "copy": "Own a local media outlet, radio or TV station, newsletter, or other hyperlocal brand? Get one free year of Meet Near Me’s Growth Tier subscription and up to three hours of hands-on, one-on-one consulting with Brian, Meet Near Me’s CEO. Brian has coached many organizations on using in-person events to stand out from their local competitors. He’ll help you become your region’s go-to source for IRL events." }
   ],
   "examples": {
     "76701":92,"07042":73,"12498":126,"82520":37,"98101":143,"94103":114,"80202":109,"60601":205,"10001":179,"78701":118,
